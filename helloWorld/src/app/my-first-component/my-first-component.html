@@ -1,0 +1,11 @@
+<p>my-first-component works!</p>
+
+<ul>
+    <li *ngFor="let meal of christmasMeal">{{meal}}</li>
+</ul>
+
+<ul>
+    @for (drink of christmasDrinks; track drink.id) {
+        <li>Name: {{drink.name}} Grades: {{drink.grades}}</li>
+    }
+</ul>
