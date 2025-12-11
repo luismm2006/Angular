@@ -1,11 +1,17 @@
-<p>my-first-component works!</p>
-
+<label for="tarea">Introduce nueva tarea: </label><br>
+<input type="text" name="tarea" id="tarea" [(ngModel)]="textInput">
+<button (click)="registrarTarea()" [disabled]="textInput == ''">Registrar tarea</button>
 <ul>
-    <li *ngFor="let meal of christmasMeal">{{meal}}</li>
-</ul>
-
-<ul>
-    @for (drink of christmasDrinks; track drink.id) {
-        <li>Name: {{drink.name}} Grades: {{drink.grades}}</li>
+    @for (tarea of tareaMantenimiento; track tarea.id) {
+        <li>
+            <p [class.completed]="tarea.completada" >{{tarea.descripcion}}</p>
+            <input (click)="tarea.completada = !tarea.completada" type="checkbox" name="checkbox" [checked]="tarea.completada">
+            <button (click)="deleteTareas(tarea.id)">Eliminar</button>
+            @if (tarea.urgente) {
+                ⚠️
+            }
+        </li>
+    } @empty {
+        🟢 Sistemas al 100%: No hay reparaciones pendientes.
     }
 </ul>

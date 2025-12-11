@@ -9,8 +9,5 @@ import { MyFirstComponent } from './my-first-component/my-first-component';
   styleUrl: './app.css'
 })
 export class App {
-  name: String = "Luis";
-  sayHello(){
-    return "hola " + this.name;
-  }
+  
 }
